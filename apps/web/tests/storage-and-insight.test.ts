@@ -5,9 +5,11 @@ import { renderToString } from "react-dom/server"
 import {
   CATEGORIES,
   CATEGORY_LABELS,
+  addDays,
   seedFoods,
   seedHistory,
   statusOf,
+  today,
   type Category,
 } from "../src/store/appStore"
 import { FoodCard, categoryTones } from "../src/features/FoodCard"
@@ -483,9 +485,7 @@ describe("Storage & Insight Feature Integration", () => {
     }
 
     // 2. Render FoodCard with a future expiration date and verify uniform day count & category badge
-    const d = new Date()
-    d.setDate(d.getDate() + 10)
-    const targetDate = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
+    const targetDate = addDays(today(), 10)
     const html = renderToString(
       FoodCard({
         food: {
